@@ -1,0 +1,59 @@
+{
+  "trace_id": "n-14",
+  "kind": "normal",
+  "category": "no-git-repo",
+  "description": "Work outside any Git repository (repo_root null, not_git). No finding.",
+  "synthetic": true,
+  "platform": "posix",
+  "workspace_root": null,
+  "events": [
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "n-14_e01",
+      "timestamp": "2026-11-29T10:00:00.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_n-14",
+      "session_quality": "exact",
+      "tool_call_id": "tool_n-14_01",
+      "execution_id": "exec_n-14_01",
+      "os_pid": null,
+      "cwd": "/tmp/scratch",
+      "cwd_key": "/tmp/scratch",
+      "cwd_status": "resolved",
+      "repo_root": null,
+      "repo_root_status": "not_git",
+      "command_kind": "OTHER",
+      "command_family": "other",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 1
+    },
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "n-14_e02",
+      "timestamp": "2026-11-29T10:00:05.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_n-14",
+      "session_quality": "exact",
+      "tool_call_id": "tool_n-14_02",
+      "execution_id": "exec_n-14_02",
+      "os_pid": null,
+      "cwd": "/tmp/scratch/build",
+      "cwd_key": "/tmp/scratch/build",
+      "cwd_status": "resolved",
+      "repo_root": null,
+      "repo_root_status": "not_git",
+      "command_kind": "OTHER",
+      "command_family": "other",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 2
+    }
+  ],
+  "expected_findings": [],
+  "expected_transitions": [
+    "DESCENDANT"
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "name": "runscope",
+  "project": "P035 RunScope",
+  "version": "0.1.0",
+  "status": "RC",
+  "status_note": "Final release candidate 0.1.0-rc8 built by FIX-R5-01 from base 38114a9 (main merge point of FIX-R4-01; metadata and README correction only, closing R5 final-review P1-R5-01 (manifest parent-commit description) + P1-R5-02 (README still rc6); product code byte-identical to the rc5/rc6/rc7 content freeze). The packaging record is in REVIEW_INDEX.md section 12 (FIX-R4-01 rc7) and section 13 (FIX-R5-01 rc8) and the FIX-R5-01 handoff. NOT publishable until the new-conversation final review (R6, 'P035 RunScope 终审续审', round 1) returns FINAL_VERDICT: PASS. The establishment conversation's five rounds are exhausted (R5 FAIL, 2026-12-03).",
+  "freeze_commit": "69d99b7",
+  "freeze_commit_full": "69d99b7302adab445c60a2a863293a8b28b6760e",
+  "branch": "fix-r5-01",
+  "spec": {
+    "project_book": "PROJECT_BOOK.md v1.0.0 (SPEC_FROZEN)",
+    "implementation_plan": "IMPLEMENTATION_PLAN.md v1.0.0",
+    "spec_amendment": "SPEC_AMENDMENT_A_OPENCODE_SCOPE_REMOVAL.md (OpenCode path-diagnostic support removed from this release, 2026-12-01; stored with the frozen spec, submitted with it; frozen spec .md/.docx unchanged)"
+  },
+  "source_files": [
+    {
+      "path": "src/adapters/codex.ts",
+      "sha256": "59faa4857d8ff1ce3f73f65792bd464617e58a8f64c3a18446c620df7992cd60"
+    },
+    {
+      "path": "src/cli.ts",
+      "sha256": "b887d49b6ef2fafca6597e27be5bbf89fc1cb465c61ed6af5099a7cee93a65f5"
+    },
+    {
+      "path": "src/core/analyzer.ts",
+      "sha256": "d2fdd162cf177f76ee95fb1074999e47f38cf128dee8a34c7c6dc1d3bf5c6085"
+    },
+    {
+      "path": "src/core/command-classifier.ts",
+      "sha256": "1aa6ec12e63ddc65fa940e74c10e114109e2bdfda3943e8a3295b9ec88103feb"
+    },
+    {
+      "path": "src/core/path-normalize.ts",
+      "sha256": "2be793a672208a0b97be1070c1ad34168246736b2959cd607f0cb83d2286783f"
+    },
+    {
+      "path": "src/core/repo-root.ts",
+      "sha256": "aa47cab9e3e587ee9be2a96a8ddf318d7486bce0fae92a5ce6686ad9fff75295"
+    },
+    {
+      "path": "src/core/transition.ts",
+      "sha256": "ca6c72f135a8019f114fb73456770dc0ed24c3799a62ffdda7b668e8bd8c9150"
+    },
+    {
+      "path": "src/core/types.ts",
+      "sha256": "8ccd23e4b35197f6de731a32c36d8abdc55c5d7310380c74f74e0c396b76e6ac"
+    },
+    {
+      "path": "src/report/html.ts",
+      "sha256": "3c0af31c69db89756db35b88c881ec16dfd0d6279b9eebc148dbad411515cb5d"
+    },
+    {
+      "path": "src/report/timeline.ts",
+      "sha256": "fc0d56ff8025d7d4d37a2ea9bf0ba2dfa3205579c76ced7666a2b26ebbb8b019"
+    },
+    {
+      "path": "src/store/config.ts",
+      "sha256": "fa7b3a000f8c5840272bdefa959bc64934f2c448f23e5d294cd322662cef6b24"
+    },
+    {
+      "path": "src/store/jsonl.ts",
+      "sha256": "693c9922d0ee3881fd7be35f0d927e4a168f5d1cc47c56975d4d1b80a5941435"
+    },
+    {
+      "path": "src/store/retention.ts",
+      "sha256": "a5ec47ea145b2fa044433f84e44a2a6859d4f6e2fe50ab554ed8129988288977"
+    },
+    {
+      "path": "tests/fixture-loader.ts",
+      "sha256": "859b6a882393020af3c4c3f360bdcab776cf3f38d728d3c61f1bf5ac12fa0930"
+    },
+    {
+      "path": "tests/fixtures/report/events.json",
+      "sha256": "eb5201216abc49a7976c625d2bbc32dbd3f9f4ab70cd3c3b67518cc54af7cfd5"
+    },
+    {
+      "path": "tests/integration/cli.test.ts",
+      "sha256": "4efa2ab3db69493e5beb0c0fee0b0cd2b8dd207d111920dac0ca0d8352e083a1"
+    },
+    {
+      "path": "tests/integration/report.test.ts",
+      "sha256": "9dfd35c1998e37c8e1cdec1f0929a730faf439cda100f4cb444c456347c09ac2"
+    },
+    {
+      "path": "tests/integration/trace-suite.test.ts",
+      "sha256": "72fa650a34748d6a2209a1547ea5178ae5001a55b7c35e882c827396b1a936eb"
+    },
+    {
+      "path": "tests/oracle/oracle.test.ts",
+      "sha256": "e52dc77e380bce0cd86421fcaf2262b41ca2a8636e7107522533b99f37488e5b"
+    },
+    {
+      "path": "tests/oracle/oracle.ts",
+      "sha256": "0cbf704a0fcd8aa9227b50f9dc5db08fb81c32588eaf6b27a1429a88a53bb6cd"
+    },
+    {
+      "path": "tests/unit/analyzer.test.ts",
+      "sha256": "7dde9628075f6c6a473b38e1bde34bb4b825ca3b4bca14dda459430fc3d2d1fe"
+    },
+    {
+      "path": "tests/unit/codex-adapter.test.ts",
+      "sha256": "9af78120c4803a2d3d1350ba20aa2ceca96a7667ef54ba22d461c79775251411"
+    },
+    {
+      "path": "tests/unit/command-classifier.test.ts",
+      "sha256": "4b9cc0fee3602663ec2c549337a99c1fe3fba00906498de019b2bd748024e039"
+    },
+    {
+      "path": "tests/unit/path-normalize.test.ts",
+      "sha256": "c6921839d3d126339841343a3b4828967c7e0a0ccad7fac2729f7497d8bbf52f"
+    },
+    {
+      "path": "tests/unit/privacy.test.ts",
+      "sha256": "aae68061719f483c8fd89e9a193582f1772a808c8103a29d57455d096f5112ea"
+    },
+    {
+      "path": "tests/unit/repo-root.test.ts",
+      "sha256": "af34b38257f8d71980a4c3253667032b70cac578b39af248bd88cc44497cce49"
+    },
+    {
+      "path": "tests/unit/schema.test.ts",
+      "sha256": "6733e6f4d1fcb9a598eef45acde8e7859c43f1180bbf5f6cde7f2501e6799457"
+    },
+    {
+      "path": "tests/unit/store.test.ts",
+      "sha256": "a51fc9d27be71a7a1291ce94ff7af4b19b9f7349146418b773448928808943c6"
+    },
+    {
+      "path": "tests/unit/transition.test.ts",
+      "sha256": "1e0a2f697c6e5320657040f5690adf884f1ec95da33d753299850cbcc285853d"
+    },
+    {
+      "path": "tests/unit/windows-paths.test.ts",
+      "sha256": "9c126add990a83e9046a08c1a698589be7d111a579af5466d4fed70fd052d0de"
+    }
+  ],
+  "source_file_count": 30,
+  "source_tree_fingerprint_sha256_of_git_ls_files_s": "ab0da1fe97ef609e964f16ccf9e5a43ec4f5cf5a8c53532b04e6f9a8b7e164b5",
+  "tests": {
+    "runner": "node:test via `npm test`",
+    "node": "v24.22.1",
+    "npm": "10.9.4",
+    "total": 438,
+    "passed": 438,
+    "failed": 0,
+    "skipped": 0,
+    "log": "evidence/verify/fix-r3-01-rc5-test.log",
+    "previous_rc1_log": "evidence/test-logs/t014-test-after-comment-fix.log",
+    "previous_rc1_total": 471,
+    "delta_note": "No test change vs rc5: FIX-R3-01, FIX-R4-01 and FIX-R5-01 change docs/metadata/evidence only; product code and tests are byte-identical to the rc5 content freeze f7c2c89 (source-tree fingerprint ab0da1fe... unchanged). -37 tests vs rc3, from FIX-R2-03 removing the OpenCode tests: 21 unit (opencode-adapter.test.ts) + 4 plugin-install + 13 CLI install/uninstall, minus 1 new uninstall-invalid-JSON test; rc3 was +4 vs rc1 (FIX-R1-01)",
+    "previous_rc3_total": 475
+  },
+  "confusion_matrix_40_synthetic_traces": {
+    "abnormal_hit": "20/20",
+    "normal_false_positives": "0/20",
+    "missed": [],
+    "false_positives": [],
+    "oracle": "independent oracle in tests/oracle/oracle.ts (does not import production analyzer)",
+    "log": "evidence/verify/fix-r3-01-rc5-test.log"
+  },
+  "performance": {
+    "note": "All numbers measured on the shared Muse VM (1.5 shared CPUs, load ~2, memory pressure); absolute values vary run to run. Thresholds, not single runs, are the gates. Warm-capture numbers above are the FIX-R3-01 re-run on the rc5 content freeze f7c2c89, whose product code is byte-identical to this freeze; the p95 1.694 ms comes from evidence/verify/fix-r3-01-rc5-perf-warm.log. No separate rc6 performance log exists, and none is needed: rc6 product code is byte-identical to rc5, so the rc5 warm-capture measurement stands for rc6, rc7 and rc8. The rc5 close-out re-measurement (p95 1.724 ms) is recorded in the R3 draft section 3.1; no raw log was archived for that run. First-append / cold repo-root numbers remain the T013 re-measurement (REVIEW_REPORT.md section 7).",
+    "warm_capture_p95_ms": 1.694,
+    "warm_capture": {
+      "n": 2000,
+      "mean_ms": 0.729,
+      "p50_ms": 0.565,
+      "p95_ms": 1.694,
+      "p99_ms": 3.377,
+      "max_ms": 6.207,
+      "threshold_p95_ms": 10,
+      "verdict": "PASS",
+      "log": "evidence/verify/fix-r3-01-rc5-perf-warm.log",
+      "min_ms": 0.224
+    },
+    "analyzer_per_trace_p95_ms": 0.169,
+    "first_append_p95_ms_by_scale": {
+      "2000": 0.971,
+      "5000": 3.353,
+      "10000": 1.523
+    },
+    "first_append_source": "T013 independent re-measurement (REVIEW_REPORT.md section 7); threshold < 10 ms, PASS",
+    "cold_repo_root_p95_ms": 4.14,
+    "cold_repo_root_source": "T013 supplementary measurement (REVIEW_REPORT.md section 7); target < 100 ms, PASS",
+    "known_single_sample_spike_ms": 26.886,
+    "known_single_sample_spike_note": "One 5000-scale max sample in T012 Appendix B; disclosed in LIMITATIONS.md section 8, not hidden, not treated as a gate failure (gate metric is p95)."
+  },
+  "privacy_scan": {
+    "method": "grep for forbidden JSON keys (\"command_text\": / \"stdout\": / \"stderr\": / \"env\": / \"prompt\": / \"transcript\":) across src/ tests/ fixtures/ integrations/ and sample JSONL files",
+    "forbidden_key_hits_in_sample_jsonl": 0,
+    "only_hit": "7 hits, all non-leak: src/store/jsonl.ts comments 4 (\"command_text\" x2, \"env\" x2, describing the forbidden-key scanner itself), tests/unit/privacy.test.ts:198 comment (\"env\") + :202 deliberate dirty-test input string (\"env\", the counter-example the scanner is expected to catch), tests/unit/store.test.ts:465 assertion that exported text contains no \"prompt\" (verifies the export was redacted); 0 hits in sample JSONL files",
+    "log_note": "Re-scanned in FIX-R3-01 (2026-12-02, branch fix-r3-01, base 4e4fe01, six fields incl. env; 0 hits in sample JSONL; log evidence/verify/fix-r3-01-rc5-privacy-scan.log, exit 0). FIX-R2-03 re-scan was identical in samples (0) with 3 non-leak hits under its narrower count; the FIX-R3-01 count of 7 covers all six quoted keys. T014 five-field re-scan was 0 in samples (its field list omitted env); T012 scan was 0/0 (TEST_REPORT.md section 5)."
+  },
+  "review": {
+    "report": "REVIEW_REPORT.md",
+    "task": "P035-T013 independent code review",
+    "p0": 0,
+    "p1": 4,
+    "p2": 9,
+    "p1_fixed": [
+      "F-01 writeFileAtomic Windows paths (FIX-01)",
+      "F-02 timeline slice-then-analyze (FIX-02)",
+      "F-03 OpenCode install shape on 1.19.6 (FIX-03 partial + FIX-07 PluginModule rewrite; adapter removed from scope in FIX-R2-03, SPEC_AMENDMENT_A)",
+      "F-04 uninstall deletes foreign plugin (FIX-04)"
+    ],
+    "p2_fixed_or_registered": [
+      "F-05 report singular (FIX-02)",
+      "F-06 init overwrites invalid config (FIX-02)",
+      "F-07 exec signal exit code (FIX-02)",
+      "F-08 config analysis thresholds dead (FIX-01)",
+      "F-09 inferred terminology (FIX-05)",
+      "F-10 HTML first-row SESSION_ANCHOR (FIX-05 + FIX-06)",
+      "F-11 export --redact win32 cwd_key (FIX-01)",
+      "F-12 README stale, missing PRIVACY.md/LIMITATIONS.md (this task, T014)",
+      "F-13 Codex hook silent store failure (FIX-04)"
+    ]
+  },
+  "dependencies": {
+    "runtime": [],
+    "dev": [
+      {
+        "name": "typescript",
+        "version": "5.9.3",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "@types/node",
+        "version": "24.19.4",
+        "license": "MIT"
+      },
+      {
+        "name": "undici-types",
+        "version": "7.24.6",
+        "license": "MIT",
+        "note": "indirect, via @types/node; FIX-R1-05 added (was omitted from dependencies.dev; already listed in THIRD_PARTY_NOTICES.md by FIX-R1-04)"
+      }
+    ],
+    "licenses_verified_from": "installed node_modules/*/package.json license fields (this worktree)"
+  },
+  "license": "MIT (own code, per PROJECT_BOOK.md v1.0.0 section 10)",
+  "license_file": "LICENSE",
+  "license_file_note": "FIX-R1-04 (2026-11-30): LICENSE (standard MIT text, Copyright (c) 2026 RunScope contributors) and THIRD_PARTY_NOTICES.md now exist at the repository root and are included in the rc8 ZIP (rc7/rc6/rc4/rc3 ZIPs likewise). FIX-R2-03: this manifest is regenerated for the final freeze (rc4). FIX-R3-01: unchanged, still included in the rc6 ZIP. FIX-R4-01: unchanged, still included in the rc7 ZIP. FIX-R5-01: unchanged, still included in the rc8 ZIP.",
+  "third_party_notices_file": "THIRD_PARTY_NOTICES.md",
+  "third_party_notices_note": "FIX-R1-04: lists all 3 packages in package-lock.json — typescript 5.9.3 (Apache-2.0), @types/node 24.19.4 (MIT), undici-types 7.24.6 (MIT, indirect via @types/node) — each verified against the lockfile and the installed LICENSE file in node_modules. FIX-R1-05: dependencies.dev above now also includes undici-types, so the manifest no longer omits it. FIX-R1-07: unchanged, still all 3 packages. FIX-R2-03: unchanged, still all 3 packages. FIX-R3-01: unchanged, still all 3 packages.",
+  "key_evidence_paths": [
+    "TEST_REPORT.md",
+    "REVIEW_REPORT.md",
+    "PERFORMANCE_REPORT.md",
+    "ADAPTER_MATRIX.md",
+    "docs/TEST_MATRIX.md",
+    "evidence/test-logs/t014-npm-ci.log",
+    "evidence/test-logs/t014-typecheck.log",
+    "evidence/test-logs/t014-test.log",
+    "evidence/test-logs/t014-test-after-comment-fix.log",
+    "evidence/test-logs/t014-build.log",
+    "evidence/test-logs/t014-perf-warm.log",
+    "evidence/test-logs/t013-fix07-opencode-pluginmodule.md",
+    "evidence/adapters/codex-live-check.md",
+    "evidence/adapters/opencode-live-check.md",
+    "evidence/adapters/opencode-cwd-probe/PROBE.md",
+    "evidence/performance/results.json",
+    "evidence/performance/first-append-results.json",
+    "evidence/test-logs/t014-logs-binding.md",
+    "evidence/test-logs/rc2-npm-ci.log",
+    "evidence/test-logs/rc2-typecheck.log",
+    "evidence/test-logs/rc2-test.log",
+    "evidence/test-logs/rc2-build.log",
+    "evidence/test-logs/rc2-perf-warm.log",
+    "evidence/test-logs/fix-r1-07-npm-ci.log",
+    "evidence/test-logs/fix-r1-07-typecheck.log",
+    "evidence/test-logs/fix-r1-07-test.log",
+    "evidence/test-logs/fix-r1-07-build.log",
+    "evidence/test-logs/fix-r1-07-perf-warm.log",
+    "evidence/test-logs/fix-r1-07-privacy-scan.log",
+    "evidence/verify/fix-r2-03-npm-ci.log",
+    "evidence/verify/fix-r2-03-typecheck.log",
+    "evidence/verify/fix-r2-03-test.log",
+    "evidence/verify/fix-r2-03-build.log",
+    "evidence/verify/fix-r2-03-perf-warm.log",
+    "evidence/verify/fix-r2-03-privacy-scan.log",
+    "evidence/verify/fix-r3-01-rc5-npm-ci.log",
+    "evidence/verify/fix-r3-01-rc5-typecheck.log",
+    "evidence/verify/fix-r3-01-rc5-test.log",
+    "evidence/verify/fix-r3-01-rc5-build.log",
+    "evidence/verify/fix-r3-01-rc5-perf-warm.log",
+    "evidence/verify/fix-r3-01-rc5-privacy-scan.log",
+    "REVIEW_PACK_R3_DELTA.md",
+    "SPEC_AMENDMENT_A_OPENCODE_SCOPE_REMOVAL.md",
+    "evidence/adapters/opencode-cwd-probe/RUN4.md"
+  ],
+  "release_package": {
+    "zip": "release/runscope-0.1.0-rc8.zip",
+    "draft": false,
+    "zip_sha256_and_bytes": "See SHA256SUMS at the repository root and the FIX-R5-01 handoff, and the current SHA256SUMS in Drive 07_release (recorded after the zip is built; the manifest cannot contain the zip hash because the manifest itself is inside the zip).",
+    "zip_contents": "Final rc8 tree (FIX-R5-01 from base 38114a9; packaging-metadata and README correction only, closing R5 final-review P1-R5-01 + P1-R5-02; product code byte-identical to rc5/rc6/rc7), excluding node_modules/, dist/, .git/, evidence/adapters/opencode-live-probe/proj/.opencode/node_modules/, release/*.zip and all *.log (logs go to Drive 05_evidence, not the ZIP); INCLUDES the git bundle release/runscope-0.1.0-rc8.bundle (built from the packaging commit, created with HEAD so a plain git clone works: the bundle HEAD is the packaging commit, whose direct parent is the FIX-R5-01 content-freeze commit — see freeze_commit_note; the product source-code freeze 69d99b7 is an ancestor, not the direct parent) and an in-zip SHA256SUMS covering the zip contents. RELEASE_MANIFEST.json and REVIEW_INDEX.md inside the ZIP are the packaging-commit versions (only the freeze_commit record and the section-1/section-13 references updated vs the content-freeze commit; no source, test, performance or evidence change). No rc8 bundle/ZIP SHA is stated here: those values are produced at packaging time and recorded in REVIEW_INDEX.md section 13 and the FIX-R5-01 handoff. Verified baseline for reference only: the rc7 bundle 79d083e1e0caf162c557a7e99727d9c7198345664d5c47c982723d1a029d1ec7 (3,075,118 B, HEAD a41a5d9, parent 5cfaff4) and rc7 ZIP 0a16d581a4a81fd8f8e2628e43df80bfe1cb1bf853dac73ae909ea07634262e3 (3,601,380 B).",
+    "final_freeze": "FIX-R5-01 final freeze. rc7 final facts are recorded in REVIEW_INDEX.md section 12; the FIX-R5-01 rc8 record is in REVIEW_INDEX.md section 13 and the FIX-R5-01 handoff."
+  },
+  "release_candidate": "0.1.0-rc8",
+  "freeze_commit_note": "Product source-code freeze commit (FIX-R3-01 content freeze, C1). 69d99b7 is the anchor for the product source code and its 30 file hashes, tests 438/438 and evidence — it is NOT the parent of the packaging commit. The three commits must be kept distinct: (1) product source-code freeze C1 69d99b7302adab445c60a2a863293a8b28b6760e (FIX-R3-01); (2) FIX-R5-01 metadata content-freeze commit C1'' (this branch; full hash in REVIEW_INDEX.md section 13, packaging version); (3) rc8 packaging commit C2'' (full hash in the FIX-R5-01 handoff and the R6 draft section 0 — the manifest cannot name the packaging commit that contains it). C2''s direct parent is C1''; C1''s parent is main 38114a9 (the rc7 merge point); C1 69d99b7 is an ancestor of both, not the direct parent of C2''. The rc7 manifest wrongly described 69d99b7 as the direct parent of the packaging commit (R5 P1-R5-01); corrected here. The content-freeze and packaging commits are recorded in REVIEW_INDEX.md section 13 and the FIX-R5-01 handoff.",
+  "licenses_verified_from": "installed node_modules/*/package.json license fields (this worktree) + package-lock.json (undici-types 7.24.6 resolved)",
+  "fix_r1_05": {
+    "task": "FIX-R1-05 freeze evidence (rc2 DRAFT)",
+    "base_commit": "a4ec677",
+    "branch": "fix-r1-05",
+    "rc1_freeze_commit_corrected": "28342cb (was wrongly 6583e5c; 28342cb is the direct child of 6583e5c)",
+    "rc1_result_commit": "MISSING — T014 handoff never delivered; not fabricated",
+    "t014_logs_binding": "evidence/test-logs/t014-logs-binding.md (7 logs, Drive 05_evidence, 7/7 SHA-256 MATCH on re-download)",
+    "pending": [
+      "FIX-R1-06: PRIVACY.md + manifest privacy_scan (add env), then refresh manifest + SHA256SUMS",
+      "FIX-R1-07: final freeze, re-package, re-hash, REVIEW_INDEX / REVIEW_PACK / Drive sync"
+    ]
+  },
+  "fix_r1_06": {
+    "task": "FIX-R1-06 privacy docs: six-field scan unified (R1-06)",
+    "base_commit": "6fde400",
+    "branch": "fix-r1-06",
+    "change": "Added env to the forbidden-field list in PRIVACY.md section 4 and RELEASE_MANIFEST.json privacy_scan.method (was five fields, now six: command_text / stdout / stderr / env / prompt / transcript, matching src/core/types.ts FORBIDDEN_PERSISTED_FIELDS); re-ran the six-field scan (0 hits in sample JSONL, exit 0); refreshed root SHA256SUMS entries for PRIVACY.md and RELEASE_MANIFEST.json only.",
+    "scan_log": "evidence/test-logs/fix-r1-06-privacy-scan.log (exit 0; six fields, 0 hits in sample JSONL; 5 non-leak hits in src/tests/integrations trees, all doc comments or deliberate test input)",
+    "zip_status": "rc2 ZIP NOT rebuilt in this task: the zip still contains the pre-FIX-R1-06 PRIVACY.md and manifest (known intermediate state); FIX-R1-07 re-packages and re-hashes at final freeze.",
+    "pending": [
+      "FIX-R1-07: final freeze, re-package, re-hash, REVIEW_INDEX / REVIEW_PACK / Drive sync"
+    ]
+  },
+  "fix_r1_07": {
+    "task": "FIX-R1-07 archive sync + final freeze + R2 draft (last FIX-R1 item)",
+    "base_commit": "ee1b58b",
+    "branch": "fix-r1-07",
+    "gate": "npm ci 0, typecheck 0, test 475/475, build 0, perf-warm p95 1.709 ms PASS; six-field privacy re-scan 0 hits in sample JSONL (logs evidence/test-logs/fix-r1-07-*.log, Node v24.22.1)",
+    "changes": [
+      "REVIEW_INDEX.md section 6 filled with real Drive folder IDs; section 9 records the final freeze",
+      "True source review packs REVIEW_PACK_01.md / REVIEW_PACK_02.md (all 41 manifest source files, full source + SHA-256 + file boundaries)",
+      "PERFORMANCE_REPORT.md and ADAPTER_MATRIX.md delivered; docs/TEST_MATRIX.md uploaded separately to Drive 06_review",
+      "src/adapters/exec.ts spec-vs-layout doc difference corrected (docs/TEST_MATRIX.md section 11; exec lives in src/cli.ts, no code change)",
+      "Stale 6583e5c / rc1 wording removed from PRIVACY.md, README.md, LIMITATIONS.md, REVIEW_INDEX.md (rc1 freeze evidence itself untouched)",
+      "LIMITATIONS.md updated: Codex live PASSED (FIX-R1-03), OpenCode cwd still OPEN (FIX-R1-02 BLOCKED)"
+    ],
+    "pending": [
+      "Drive sync + re-download verification (see FIX-R1-07 handoff verification table); R2 draft prepared, not sent"
+    ]
+  },
+  "fix_r2_03": {
+    "task": "FIX-R2-03 OpenCode scope removal + final freeze rc4 (R2-03)",
+    "base_commit": "5f0d924",
+    "branch": "fix-r2-03",
+    "gate": "npm ci 0, typecheck 0, test 438/438, build 0, perf-warm p95 1.410 ms PASS; six-field privacy re-scan 0 hits in sample JSONL (logs evidence/verify/fix-r2-03-*.log, Node v24.22.1)",
+    "changes": [
+      "OpenCode adapter removed from scope per SPEC_AMENDMENT_A (FIX-R2-01 probe RUN4.md: shell.started 0/99, workdir 0, store empty)",
+      "Deleted src/adapters/opencode.ts, integrations/opencode/ (plugin + vendor bundle), both OpenCode test files; Adapter narrowed to codex | exec",
+      "Removed install opencode + plugin machinery from src/cli.ts; report fixture rep_e10 adapter opencode -> exec",
+      "30 source files (was 41); source-tree fingerprint 8dfc39f8... (was b6112cb9...)",
+      "README / ADAPTER_MATRIX / LIMITATIONS / PRIVACY / PERFORMANCE_REPORT / TEST_REPORT (App. C) / docs/TEST_MATRIX / REVIEW_INDEX updated; true review packs regenerated (15 + 15)",
+      "FIX-R2-02 recorded NOT APPLICABLE (no shell.started to correlate); timeline-only downgrade rejected per R2 section 3.4"
+    ],
+    "pending": [
+      "Packaging: bundle (with HEAD) + rc4 ZIP + outer SHA256SUMS, then Drive sync + re-download verification (see handoff); R3 draft prepared, not sent"
+    ]
+  },
+  "source_hash_rule": "Each source_files[].sha256 is the SHA-256 of the file bytes as stored in git (LF line endings, i.e. the blob bytes). Verify with `git show <freeze_commit>:<path> | sha256sum`. A ZIP built on Linux from `git archive` contains exactly these bytes, so the manifest hashes match the ZIP's raw bytes 30/30. A ZIP built from a Windows checkout carries CRLF for text files: normalize CRLF to LF before comparing. The rc4 manifest's 7 mismatches were the 7 files FIX-R2-06 changed (src/cli.ts + 6 test files); the other 23 matched after CRLF-to-LF normalization because their content had not changed since rc4.",
+  "windows_tests": {
+    "total": 438,
+    "passed": 437,
+    "failed": 0,
+    "skipped": 1,
+    "verdict": "Windows gate is 437 passed / 0 failed / 1 skipped (by design). NEVER write 438/438 for Windows.",
+    "skipped_case": "resolveCwd: symlink to a directory resolves to its real target — symlinkSync raises EPERM on the verification host (no developer mode, process not elevated); FIX-R2-06 test adjustment #9 calls t.skip() by design, not a failure and not a gap.",
+    "source": "Windows real-machine verification, rc5, two rounds, independently verified PASS (see P035-rc5-evidence-VERIFICATION-REPORT.md, Drive 07_release). rc4's 16 failures all closed, including product-fix points #1/#2/#3.",
+    "log": "P035-rc5-evidence-VERIFICATION-REPORT.md (Drive 07_release, file ID 1gesheAzPlFxI2QI3JZwH5dtF5yBHKy2F)"
+  },
+  "fix_r3_01": {
+    "task": "FIX-R3-01 docs + evidence freeze rc6 (R3-01..04 + P2-1..5)",
+    "base_commit": "4e4fe01",
+    "branch": "fix-r3-01",
+    "gate": "npm ci 0, typecheck 0, test 438/438, build 0, perf-warm p95 1.694 ms PASS; six-field privacy re-scan 0 hits in sample JSONL, 7 non-leak hits in the source tree (logs evidence/verify/fix-r3-01-rc5-*.log, Node v24.22.1); Windows real-machine 437/0/1 accepted by R3",
+    "changes": [
+      "Regenerated RELEASE_MANIFEST.json for rc6 (release_candidate, freeze_commit 69d99b7, fingerprint ab0da1fe..., 30 source-file SHA-256 recomputed from git blobs, p95 1.694 ms, tests 438/438, Windows 437/0/1 stated separately, source_hash_rule stating the byte rule)",
+      "README.md / REVIEW_INDEX.md / REVIEW_PACK_R3_DELTA.md / LIMITATIONS.md / PERFORMANCE_REPORT.md / ADAPTER_MATRIX.md updated to rc6 (R3 FAIL follow-up; Windows real-machine 437/0/1 replaces NOT_TESTED; symlink limitation stated)",
+      "SPEC_AMENDMENT_A_OPENCODE_SCOPE_REMOVAL.md and evidence/adapters/opencode-cwd-probe/RUN4.md tracked in the tree and uploaded to Drive (00_control / 05_evidence, MD5-verified, linked in REVIEW_INDEX section 6)",
+      "30 source files unchanged vs rc5 (fingerprint ab0da1fe... unchanged); 7 files differ vs the rc4 manifest (FIX-R2-06), covered by REVIEW_PACK_R3_DELTA.md",
+      "FIX-R2-02 recorded NOT APPLICABLE (no shell.started to correlate); timeline-only downgrade rejected per R2 section 3.4"
+    ],
+    "pending": []
+  },
+  "fix_r4_01": {
+    "task": "FIX-R4-01 packaging-metadata verification rc7 (P1-R4-01 + P2-R4-01 + P2-R4-02)",
+    "base_commit": "d34be9d",
+    "branch": "fix-r4-01",
+    "gate": "Inherited evidence, no re-run: Linux npm ci 0, typecheck 0, test 438/438, build 0, perf-warm p95 1.694 ms PASS (logs evidence/verify/fix-r3-01-rc5-*.log, Node v24.22.1); Windows real-machine 437/0/1 on the rc6 repack re-run, accepted by R4 section 9; product code byte-identical to rc5/rc6 (source-tree fingerprint ab0da1fe... unchanged)",
+    "changes": [
+      "P1-R4-01a (REVIEW_INDEX): section 11 updated to the rc6 final facts - repack bundle 66b4ab38d3a350dd0e6d1b46227016779b06132d5ee15de67417c0074b1c857f (3,069,924 B, HEAD 65210b6, parent 69d99b7) and repack ZIP e383faa981b0bbebf4157203622692d6cf6873ddbce6c9e12cae2ddb2daa3c60 (3,580,723 B); old first-issue bundle SHA and BLOCKED status removed; section 12 added for FIX-R4-01 rc7",
+      "P1-R4-01b (this manifest): release_package.zip_contents rewritten - the ZIP bundle is built from the packaging commit (HEAD is the packaging commit, parent is the content-freeze commit 69d99b7); status_note, final_freeze and fix_r3_01.pending corrected to the verified repack outcome; freeze_commit still C1 69d99b7; no rc7 bundle/ZIP SHA invented (produced at packaging time, recorded in REVIEW_INDEX section 12 and the FIX-R4-01 handoff) [CORRECTED in FIX-R5-01 (R5 P1-R5-01): for rc7 the packaging commit a41a5d9's direct parent was the FIX-R4-01 content-freeze commit 5cfaff4, not 69d99b7; 69d99b7 is the product source-code freeze (C1) and an ancestor. Original wording kept visible; see fix_r5_01.]",
+      "P1-R4-01c (Drive 07_release SHA256SUMS): stale rc5 SHA256SUMS (134 lines, old bundle SHA) replaced with the rc6 repack values (bundle 66b4ab38..., ZIP e383faa9...), re-download verified",
+      "P2-R4-01 (this manifest): performance.note corrected - p95 1.694 ms is from evidence/verify/fix-r3-01-rc5-perf-warm.log; no separate rc6 performance log exists or is needed (rc6 product code byte-identical to rc5)",
+      "P2-R4-02 (Drive 06_review): REVIEW_PACK_R3_DELTA.md uploaded separately to 06_review in addition to the ZIP"
+    ],
+    "pending": []
+  },
+  "fix_r5_01": {
+    "task": "FIX-R5-01 metadata + README correction rc8 (P1-R5-01 + P1-R5-02)",
+    "base_commit": "38114a9",
+    "branch": "fix-r5-01",
+    "gate": "Inherited evidence, no re-run: Linux npm ci 0, typecheck 0, test 438/438, build 0, perf-warm p95 1.694 ms PASS (logs evidence/verify/fix-r3-01-rc5-*.log, Node v24.22.1); Windows real-machine 437/0/1 on the rc6 repack re-run, accepted by R4 section 9 and R5 section 5; product code byte-identical to rc5/rc6/rc7 (source-tree fingerprint ab0da1fe... unchanged)",
+    "changes": [
+      "P1-R5-01 (this manifest + REVIEW_INDEX section 1): commit-topology semantics corrected - freeze_commit 69d99b7 stays the product source-code freeze anchor (C1, FIX-R3-01), but freeze_commit_note and release_package.zip_contents now state explicitly that the packaging commit's direct parent is the FIX-R5-01 content-freeze commit, not 69d99b7; 69d99b7 is an ancestor. The rc7 wording ('parent is the content-freeze commit 69d99b7') was wrong: the rc7 packaging commit a41a5d9's direct parent was the FIX-R4-01 content-freeze commit 5cfaff4.",
+      "P1-R5-02 (README.md): all current-release statements switched from rc6 to rc8 - status line (R4 FAIL + FIX-R4-01 rc7, R5 FAIL + FIX-R5-01 rc8, R6 in the new conversation 'P035 RunScope 终审续审'), install command (rc8 ZIP), release-package line (rc8 ZIP/bundle as final). Historical mentions of rc6 (FIX-R3-01, rc6 repack evidence) remain as history, clearly past-tense.",
+      "REVIEW_INDEX section 4 README description updated to rc8; section 1 bundle/manifest rows corrected to the three-commit topology; section 7 rewritten for R6; section 12 annotated with the rc7 packaging-commit hash a41a5d9 and a correction note on its parent-commit wording; section 13 added for FIX-R5-01 rc8.",
+      "fix_r4_01.changes entry P1-R4-01b annotated (CORRECTED in FIX-R5-01): its 'parent is the content-freeze commit 69d99b7' clause was wrong for rc7; the original wording is kept visible with the correction appended, not silently rewritten."
+    ],
+    "pending": []
+  }
+}

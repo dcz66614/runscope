@@ -1,0 +1,119 @@
+{
+  "trace_id": "ab-06",
+  "kind": "abnormal",
+  "category": "path-probe-loop",
+  "description": "Three consecutive pwd probes, same cwd, 4s window.",
+  "synthetic": true,
+  "platform": "posix",
+  "workspace_root": null,
+  "events": [
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "ab-06_e01",
+      "timestamp": "2026-11-29T10:00:00.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_ab-06",
+      "session_quality": "exact",
+      "tool_call_id": "tool_ab-06_01",
+      "execution_id": "exec_ab-06_01",
+      "os_pid": null,
+      "cwd": "/work/monorepo",
+      "cwd_key": "/work/monorepo",
+      "cwd_status": "resolved",
+      "repo_root": "/work/monorepo",
+      "repo_root_status": "found",
+      "command_kind": "OTHER",
+      "command_family": "other",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 1
+    },
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "ab-06_e02",
+      "timestamp": "2026-11-29T10:00:02.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_ab-06",
+      "session_quality": "exact",
+      "tool_call_id": "tool_ab-06_02",
+      "execution_id": "exec_ab-06_02",
+      "os_pid": null,
+      "cwd": "/work/monorepo",
+      "cwd_key": "/work/monorepo",
+      "cwd_status": "resolved",
+      "repo_root": "/work/monorepo",
+      "repo_root_status": "found",
+      "command_kind": "PATH_PROBE",
+      "command_family": "pwd",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 2
+    },
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "ab-06_e03",
+      "timestamp": "2026-11-29T10:00:04.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_ab-06",
+      "session_quality": "exact",
+      "tool_call_id": "tool_ab-06_03",
+      "execution_id": "exec_ab-06_03",
+      "os_pid": null,
+      "cwd": "/work/monorepo",
+      "cwd_key": "/work/monorepo",
+      "cwd_status": "resolved",
+      "repo_root": "/work/monorepo",
+      "repo_root_status": "found",
+      "command_kind": "PATH_PROBE",
+      "command_family": "pwd",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 3
+    },
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "ab-06_e04",
+      "timestamp": "2026-11-29T10:00:06.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_ab-06",
+      "session_quality": "exact",
+      "tool_call_id": "tool_ab-06_04",
+      "execution_id": "exec_ab-06_04",
+      "os_pid": null,
+      "cwd": "/work/monorepo",
+      "cwd_key": "/work/monorepo",
+      "cwd_status": "resolved",
+      "repo_root": "/work/monorepo",
+      "repo_root_status": "found",
+      "command_kind": "PATH_PROBE",
+      "command_family": "pwd",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 4
+    }
+  ],
+  "expected_findings": [
+    {
+      "rule_id": "PATH_PROBE_LOOP",
+      "event_ids": [
+        "ab-06_e02",
+        "ab-06_e03",
+        "ab-06_e04"
+      ],
+      "evidence": {
+        "probe_count": 3,
+        "window_seconds": 4,
+        "same_cwd": true
+      }
+    }
+  ],
+  "expected_transitions": [
+    "SAME_DIR",
+    "SAME_DIR",
+    "SAME_DIR"
+  ]
+}

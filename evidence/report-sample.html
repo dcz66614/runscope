@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RunScope report</title>
+<style>
+body { font-family: system-ui, sans-serif; color: #1f2937; background: #ffffff; margin: 2em auto; max-width: 960px; padding: 0 1em; line-height: 1.5; }
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.25em; border-bottom: 1px solid #d1d5db; padding-bottom: 0.25em; }
+h3 { font-size: 1.1em; margin-bottom: 0.25em; }
+h4 { font-size: 1em; margin-bottom: 0.25em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d5db; padding: 0.4em 0.6em; text-align: left; vertical-align: top; word-break: break-word; }
+th { background: #f3f4f6; }
+.timeline-row td { background: #ffffff; }
+.timeline-row--finding td { background: #fffbeb; border-left: 4px solid #b45309; }
+.finding { border: 1px solid #b45309; border-left: 4px solid #b45309; background: #fffbeb; padding: 0.75em 1em; margin: 1em 0; }
+.finding .severity { font-size: 0.8em; font-weight: normal; color: #92400e; }
+.evidence th { width: 30%; }
+.summary dt { font-weight: bold; }
+.summary dd { margin: 0 0 0.5em 0; }
+footer { color: #6b7280; font-size: 0.85em; margin-top: 2em; }
+code { background: #f3f4f6; padding: 0 0.25em; }
+</style>
+</head>
+<body>
+<h1>RunScope trajectory report</h1>
+<section>
+<h2>Summary</h2>
+
+<dl class="summary">
+<dt>Events</dt><dd>10</dd>
+<dt>Sessions</dt><dd>1</dd>
+<dt>Findings</dt><dd>2</dd>
+<dt>Time range (UTC)</dt><dd>2026-11-29T10:00:00.000Z — 2026-11-29T10:00:18.000Z</dd>
+</dl>
+</section>
+<section>
+<h2>Rules</h2>
+<p>A path transition is a fact, not a fault. Moving between directories — SAME_DIR, DESCENDANT, ANCESTOR, SIBLING, ANCHOR_RETURN, REPO_SWITCH — is normal work and is never shown as a fault. Only the two deterministic rules below can produce a finding, and only inside one reliable session (a session id supplied by the adapter with quality <code>exact</code> or <code>inferred</code>).</p>
+<h3>CD_NOT_PERSISTED</h3>
+<p>Only recognised literal syntax counts (a <code>cd</code> or <code>Set-Location</code> / <code>Push-Location</code> call with a literal path; variables, substitution, pipelines and multi-line shell syntax are not recognised). A finding is produced when the immediately next call in the same reliable session still starts from the directory the <code>cd</code> call started from — the directory change did not carry over to the next call. The fact alone is not a fault; it is evidence that the agent&apos;s stated directory intent did not persist.</p>
+<h3>PATH_PROBE_LOOP</h3>
+<p>A finding is produced when one reliable session makes at least 3 consecutive path-probe calls (<code>pwd</code>, <code>ls</code>, <code>Get-Location</code> and the other recognised probe forms, with no other call in between), all in the same directory, spanning at most 90 seconds from the first probe to the last. This is a conservative rule: not every run of directory checks is a fault, so the report lists the witness calls, the directory and the time span for review.</p>
+<p>Rule thresholds come from the frozen rule constants: PATH_PROBE_LOOP needs at least 3 probes within 90 seconds in one directory; CD_NOT_PERSISTED needs recognised syntax only (true) and the next call starting from the same base directory (true). Both rules need a reliable session (true).</p>
+</section>
+<section>
+<h2>Event timeline</h2>
+<table>
+<thead><tr><th>Event ID</th><th>Time (UTC)</th><th>Session</th><th>Working directory</th><th>Repository root</th><th>Transition</th><th>Command kind</th></tr></thead>
+<tbody>
+<tr class="timeline-row"><td>rep_e01</td><td>2026-11-29T10:00:00.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>SESSION_ANCHOR</td><td>OTHER</td></tr>
+<tr class="timeline-row timeline-row--finding"><td>rep_e02</td><td>2026-11-29T10:00:02.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>SAME_DIR</td><td>CD_INTENT</td></tr>
+<tr class="timeline-row timeline-row--finding"><td>rep_e03</td><td>2026-11-29T10:00:04.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>SAME_DIR</td><td>OTHER</td></tr>
+<tr class="timeline-row timeline-row--finding"><td>rep_e04</td><td>2026-11-29T10:00:06.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>SAME_DIR</td><td>PATH_PROBE</td></tr>
+<tr class="timeline-row timeline-row--finding"><td>rep_e05</td><td>2026-11-29T10:00:08.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>SAME_DIR</td><td>PATH_PROBE</td></tr>
+<tr class="timeline-row timeline-row--finding"><td>rep_e06</td><td>2026-11-29T10:00:10.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>SAME_DIR</td><td>PATH_PROBE</td></tr>
+<tr class="timeline-row"><td>rep_e07</td><td>2026-11-29T10:00:12.000Z</td><td>session_rep</td><td>~/work/monorepo/apps/web</td><td>~/work/monorepo</td><td>DESCENDANT</td><td>OTHER</td></tr>
+<tr class="timeline-row"><td>rep_e08</td><td>2026-11-29T10:00:14.000Z</td><td>session_rep</td><td>~/work/monorepo</td><td>~/work/monorepo</td><td>ANCHOR_RETURN</td><td>OTHER</td></tr>
+<tr class="timeline-row"><td>rep_e09</td><td>2026-11-29T10:00:16.000Z</td><td>session_rep</td><td>~/work/&lt;script&gt;alert(1)&lt;/script&gt;</td><td>(unresolved)</td><td>SIBLING</td><td>OTHER</td></tr>
+<tr class="timeline-row"><td>rep_e10</td><td>2026-11-29T10:00:18.000Z</td><td>workspace workspace_02</td><td>~/work/other</td><td>(unresolved)</td><td>WORKSPACE_START</td><td>PATH_PROBE</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Findings</h2>
+<article class="finding finding--warning"><h3>CD_NOT_PERSISTED <span class="severity">warning</span></h3><p>同一可靠 session 中一次 cd 调用未延续到下一次调用：下一次调用仍从 cd 前的目录开始。</p><dl><dt>Finding ID</dt><dd>finding_CD_NOT_PERSISTED_rep_e02</dd><dt>Session</dt><dd>session_rep</dd><dt>Directory</dt><dd>~/work/monorepo</dd><dt>Confidence</dt><dd>deterministic_rule</dd></dl><h4>Witness events</h4><ul><li>rep_e02</li>
+<li>rep_e03</li></ul><h4>Evidence</h4><table class="evidence"><tbody><tr><th scope="row">base_cwd</th><td>~/work/monorepo</td></tr>
+<tr><th scope="row">next_cwd</th><td>~/work/monorepo</td></tr>
+<tr><th scope="row">recognized_syntax</th><td>true</td></tr></tbody></table></article>
+<article class="finding finding--warning"><h3>PATH_PROBE_LOOP <span class="severity">warning</span></h3><p>同一可靠 session 在同一目录连续执行了 3 次路径探测。</p><dl><dt>Finding ID</dt><dd>finding_PATH_PROBE_LOOP_rep_e04</dd><dt>Session</dt><dd>session_rep</dd><dt>Directory</dt><dd>~/work/monorepo</dd><dt>Confidence</dt><dd>deterministic_rule</dd></dl><h4>Witness events</h4><ul><li>rep_e04</li>
+<li>rep_e05</li>
+<li>rep_e06</li></ul><h4>Evidence</h4><table class="evidence"><tbody><tr><th scope="row">probe_count</th><td>3</td></tr>
+<tr><th scope="row">window_seconds</th><td>4</td></tr>
+<tr><th scope="row">same_cwd</th><td>true</td></tr></tbody></table></article>
+</section>
+<section>
+<h2>Limitations</h2>
+<ul>
+<li>Live-hook behaviour was not verified by this report: it is generated from events already stored locally, and does not prove that a live Codex hook or OpenCode plugin session captures every call.</li>
+<li>Workspace-level events (no reliable session id) appear in the timeline but never produce a session-level finding.</li>
+<li>Windows was not tested on this machine; filesystem behaviour on Windows is marked not tested.</li>
+<li>Paths in this report are local paths. The home-directory prefix is replaced with <code>~</code> before display; review the paths before sharing the file. The report contains no raw command text, no command output, no environment variables and no conversation records.</li>
+</ul>
+</section>
+<footer>Generated by RunScope at 2026-11-29T12:00:00.000Z. Static single-file report: no network requests, no external styles, no scripts.</footer>
+</body>
+</html>

@@ -1,0 +1,342 @@
+{
+  "generated_at_utc": "2026-11-30T03:06:22.751Z",
+  "repo_root": "/home/hatch/workspace/projects/P035-runscope",
+  "node_version": "v24.22.1",
+  "platform": "linux x64",
+  "machine": {
+    "cpus": 4,
+    "total_mem_mb": 7934,
+    "free_mem_mb": 1457,
+    "loadavg_1_5_15": [
+      2.91,
+      1.87,
+      1.62
+    ],
+    "uptime_s": 8261
+  },
+  "warm_capture": {
+    "n": 5000,
+    "mean_ms": 0.529,
+    "p50_ms": 0.405,
+    "p95_ms": 1.072,
+    "p99_ms": 2.957,
+    "max_ms": 26.47,
+    "min_ms": 0.196,
+    "events_appended": 5200,
+    "warmup_iterations": 200,
+    "threshold_p95_ms": 10,
+    "pass": true
+  },
+  "analyzer": {
+    "per_trace": {
+      "n": 40,
+      "mean_ms": 0.06,
+      "p50_ms": 0.028,
+      "p95_ms": 0.111,
+      "p99_ms": 0.807,
+      "max_ms": 0.807,
+      "min_ms": 0.006
+    },
+    "per_trace_detail": [
+      {
+        "trace_id": "ab-01",
+        "kind": "abnormal",
+        "ms": 0.807,
+        "findings": 1,
+        "transitions": 2
+      },
+      {
+        "trace_id": "ab-02",
+        "kind": "abnormal",
+        "ms": 0.053,
+        "findings": 1,
+        "transitions": 2
+      },
+      {
+        "trace_id": "ab-03",
+        "kind": "abnormal",
+        "ms": 0.048,
+        "findings": 1,
+        "transitions": 2
+      },
+      {
+        "trace_id": "ab-04",
+        "kind": "abnormal",
+        "ms": 0.111,
+        "findings": 1,
+        "transitions": 2
+      },
+      {
+        "trace_id": "ab-05",
+        "kind": "abnormal",
+        "ms": 0.072,
+        "findings": 1,
+        "transitions": 2
+      },
+      {
+        "trace_id": "ab-06",
+        "kind": "abnormal",
+        "ms": 0.097,
+        "findings": 1,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-07",
+        "kind": "abnormal",
+        "ms": 0.05,
+        "findings": 1,
+        "transitions": 5
+      },
+      {
+        "trace_id": "ab-08",
+        "kind": "abnormal",
+        "ms": 0.028,
+        "findings": 1,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-09",
+        "kind": "abnormal",
+        "ms": 0.033,
+        "findings": 1,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-10",
+        "kind": "abnormal",
+        "ms": 0.032,
+        "findings": 1,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-11",
+        "kind": "abnormal",
+        "ms": 0.02,
+        "findings": 0,
+        "transitions": 4
+      },
+      {
+        "trace_id": "ab-12",
+        "kind": "abnormal",
+        "ms": 0.014,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-13",
+        "kind": "abnormal",
+        "ms": 0.096,
+        "findings": 0,
+        "transitions": 4
+      },
+      {
+        "trace_id": "ab-14",
+        "kind": "abnormal",
+        "ms": 0.029,
+        "findings": 0,
+        "transitions": 5
+      },
+      {
+        "trace_id": "ab-15",
+        "kind": "abnormal",
+        "ms": 0.021,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-16",
+        "kind": "abnormal",
+        "ms": 0.035,
+        "findings": 0,
+        "transitions": 4
+      },
+      {
+        "trace_id": "ab-17",
+        "kind": "abnormal",
+        "ms": 0.048,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-18",
+        "kind": "abnormal",
+        "ms": 0.038,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "ab-19",
+        "kind": "abnormal",
+        "ms": 0.018,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "ab-20",
+        "kind": "abnormal",
+        "ms": 0.022,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "n-01",
+        "kind": "normal",
+        "ms": 0.034,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "n-02",
+        "kind": "normal",
+        "ms": 0.011,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-03",
+        "kind": "normal",
+        "ms": 0.009,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-04",
+        "kind": "normal",
+        "ms": 0.01,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "n-05",
+        "kind": "normal",
+        "ms": 0.024,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "n-06",
+        "kind": "normal",
+        "ms": 0.028,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "n-07",
+        "kind": "normal",
+        "ms": 0.016,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "n-08",
+        "kind": "normal",
+        "ms": 0.014,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "n-09",
+        "kind": "normal",
+        "ms": 0.168,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "n-10",
+        "kind": "normal",
+        "ms": 0.09,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-11",
+        "kind": "normal",
+        "ms": 0.09,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-12",
+        "kind": "normal",
+        "ms": 0.015,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-13",
+        "kind": "normal",
+        "ms": 0.081,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-14",
+        "kind": "normal",
+        "ms": 0.013,
+        "findings": 0,
+        "transitions": 1
+      },
+      {
+        "trace_id": "n-15",
+        "kind": "normal",
+        "ms": 0.022,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "n-16",
+        "kind": "normal",
+        "ms": 0.029,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "n-17",
+        "kind": "normal",
+        "ms": 0.006,
+        "findings": 0,
+        "transitions": 0
+      },
+      {
+        "trace_id": "n-18",
+        "kind": "normal",
+        "ms": 0.024,
+        "findings": 0,
+        "transitions": 2
+      },
+      {
+        "trace_id": "n-19",
+        "kind": "normal",
+        "ms": 0.023,
+        "findings": 0,
+        "transitions": 3
+      },
+      {
+        "trace_id": "n-20",
+        "kind": "normal",
+        "ms": 0.017,
+        "findings": 0,
+        "transitions": 2
+      }
+    ],
+    "total_events": 140,
+    "total_findings": 10,
+    "batch_all_40_traces_ms": 1.901,
+    "batch_findings": 10,
+    "batch_transitions": 98
+  },
+  "cli_timeline_last_30": {
+    "runs_ms": [
+      122.932,
+      106.848,
+      108.219
+    ],
+    "median_ms": 108.219,
+    "events_seeded": 140,
+    "stdout_lines_last_run": 93
+  },
+  "thresholds": {
+    "warm_capture_p95_ms_lt": 10
+  },
+  "verdict": "PASS (warm capture p95 < 10ms)"
+}

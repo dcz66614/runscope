@@ -1,0 +1,59 @@
+{
+  "trace_id": "n-02",
+  "kind": "normal",
+  "category": "single-probe",
+  "description": "One single pwd check in the session cwd. Must not alert.",
+  "synthetic": true,
+  "platform": "posix",
+  "workspace_root": null,
+  "events": [
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "n-02_e01",
+      "timestamp": "2026-11-29T10:00:00.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_n-02",
+      "session_quality": "exact",
+      "tool_call_id": "tool_n-02_01",
+      "execution_id": "exec_n-02_01",
+      "os_pid": null,
+      "cwd": "/work/monorepo",
+      "cwd_key": "/work/monorepo",
+      "cwd_status": "resolved",
+      "repo_root": "/work/monorepo",
+      "repo_root_status": "found",
+      "command_kind": "OTHER",
+      "command_family": "other",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 1
+    },
+    {
+      "schema": "runscope.event/v1",
+      "event_id": "n-02_e02",
+      "timestamp": "2026-11-29T10:00:03.000Z",
+      "adapter": "codex",
+      "workspace_id": "workspace_01",
+      "session_id": "session_n-02",
+      "session_quality": "exact",
+      "tool_call_id": "tool_n-02_02",
+      "execution_id": "exec_n-02_02",
+      "os_pid": null,
+      "cwd": "/work/monorepo",
+      "cwd_key": "/work/monorepo",
+      "cwd_status": "resolved",
+      "repo_root": "/work/monorepo",
+      "repo_root_status": "found",
+      "command_kind": "PATH_PROBE",
+      "command_family": "pwd",
+      "exit_code": 0,
+      "duration_ms": 5,
+      "sequence": 2
+    }
+  ],
+  "expected_findings": [],
+  "expected_transitions": [
+    "SAME_DIR"
+  ]
+}

@@ -1,0 +1,181 @@
+=== atuin stats --help ===
+Calculate statistics for your history
+
+Usage: atuin stats [OPTIONS] [PERIOD]...
+
+Arguments:
+  [PERIOD]...
+          Compute statistics for the specified period, leave blank for statistics since the beginning. See this (https://docs.atuin.sh/18.25/reference/stats/) for more details.
+
+Options:
+  -c, --count <COUNT>
+          How many top commands to list
+          
+          [default: 10]
+
+  -n, --ngram-size <NGRAM_SIZE>
+          The number of consecutive commands to consider
+          
+          [default: 1]
+
+      --filter-mode <FILTER_MODE>
+          Filter commands by scope [global, host, session, directory, workspace]
+          
+          [possible values: global, host, session, directory, workspace, session-preload]
+
+  -h, --help
+          Print help (see a summary with '-h')
+=== atuin threads --help ===
+Search, read and resume your coding agents' captured threads
+
+Usage: atuin threads <COMMAND>
+
+  list    List captured threads, newest first
+  show    Show a thread and its messages. Accepts an id, a harness id or latest
+  search  Full-text search across captured threads, most relevant first.
+  tail    Follow threads and messages as they are recorded (until interrupted)
+  import  Import every thread the agents have on this machine, including those capture leaves alone: the ones nobody has gone on with since it was turned on
+  push    Capture messages an agent hands over, one JSON object per line on stdin, as capture does its transcript's. Messages already captured are skipped
+  resume  Pick a captured thread and resume it
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+=== atuin history --help ===
+Manipulate shell history
+
+Usage: atuin history <COMMAND>
+
+  start       Begins a new command in the history
+  end         Finishes a new command in the history (adds time, exit code)
+  tail        Stream history events from the daemon as they are received
+  list        List all items in history
+  last        Get the last command that was run
+  init-store  
+  prune       Delete history entries matching the configured exclusion filters
+  dedup       Delete duplicate history entries (that have the same command, cwd and hostname)
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help  Print help
+=== atuin search --help ===
+Interactive history search
+
+Usage: atuin search [OPTIONS] [QUERY]...
+
+Arguments:
+  [QUERY]...
+          
+
+Options:
+  -c, --cwd <CWD>
+          Filter search result by directory
+
+      --exclude-cwd <EXCLUDE_CWD>
+          Exclude directory from results
+
+  -e, --exit <EXIT>
+          Filter by exit code; repeat to include any of the given codes
+
+      --exclude-exit <EXCLUDE_EXIT>
+          Exclude results with this exit code; repeat to exclude multiple codes
+
+  -b, --before <BEFORE>
+          Only include results added before this date.
+          
+          Read in the timezone from --timezone (or the configured one) unless it carries an explicit offset; relative phrases like "yesterday 3pm" are anchored there too.
+
+      --after <AFTER>
+          Only include results after this date; see --before for how it is interpreted
+
+      --limit <LIMIT>
+          How many entries to return at most
+
+      --offset <OFFSET>
+          Offset from the start of the results
+
+  -i, --interactive
+          Open interactive search UI
+
+      --filter-mode <FILTER_MODE>
+          Allow overriding filter mode over config
+          
+          [possible values: global, host, session, directory, workspace, session-preload]
+
+      --search-mode <SEARCH_MODE>
+          Allow overriding search mode over config
+          
+          Note: for non-interactive searches, "daemon-fuzzy" behaves like "fuzzy". "skim" used to behave like "fuzzy" in non-interactive searches too; it has since been removed but is still accepted here as an alias of "fuzzy".
+          
+          [possible values: prefix, fulltext, fuzzy, daemon-fuzzy]
+
+      --keymap-mode <KEYMAP_MODE>
+          Notify the keymap at the shell's side
+          
+          [default: auto]
+          [possible values: emacs, vim-normal, vim-insert, auto]
+
+      --human
+          Use human-readable formatting for time
+
+      --cmd-only
+          Show only the text of the command
+
+      --print0
+          Terminate the output with a null, for better multiline support
+
+      --delete
+          Delete anything matching this query. Will not print out the match
+
+      --delete-it-all
+          Delete EVERYTHING!
+
+  -r, --reverse
+          Reverse the order of results, oldest first
+
+      --timezone [<TIMEZONE>]
+          Timezone to display command times in and to interpret --before/--after in, instead of the configured default.
+          
+          This option takes one of the following kinds of values:
+          
+          - the special value "local" (or "l") which refers to the system time zone
+          - a time zone name (e.g. "Europe/Berlin")
+          - an offset from UTC (e.g. "+9", "-2:30")
+          
+          [alias: --tz]
+
+  -f, --format <FORMAT>
+          Available variables: {command}, {directory}, {duration}, {user}, {host}, {time}, {exit} and {relativetime}.
+          
+          Example: --format "{time} - [{duration}] - {directory}$\t{command}"
+
+      --inline-height <INLINE_HEIGHT>
+          Set the maximum number of lines Atuin's interface should take up
+
+      --author <AUTHOR>
+          Filter by author. Supports $all-user (non-agents), $all-agent, or literal names.
+          
+          Can be specified multiple times.
+
+      --include-duplicates
+          Include duplicate commands in the output (non-interactive only)
+
+      --shell <SHELL>
+          Filter by the shell that was used to run the command
+          
+          If passed multiple times, commands from any of the shells will be shown.
+          
+          --shell "" will include commands for which the shell is unknown.
+
+  -h, --help
+          Print help (see a summary with '-h')
+=== atuin hook --help ===
+Record the commands an AI agent runs, from its hooks
+
+Usage: atuin hook <AGENT>
+
+Arguments:
+  <AGENT>  Which agent's hook format to parse (e.g., "claude-code")
+
+Options:
+  -h, --help  Print help

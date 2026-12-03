@@ -1,0 +1,30 @@
+timestamp=2026-11-30T17:57:29.915Z level=INFO run=aff3bced message="creating instance" directory=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj
+timestamp=2026-11-30T17:57:29.967Z level=INFO run=aff3bced message=fromDirectory directory=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj
+timestamp=2026-11-30T17:57:30.299Z level=INFO run=aff3bced message=bootstrapping directory=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj
+timestamp=2026-11-30T17:57:30.306Z level=INFO run=aff3bced message=loading path=/home/hatch/.config/opencode/config.json
+timestamp=2026-11-30T17:57:30.307Z level=INFO run=aff3bced message=loading path=/home/hatch/.config/opencode/opencode.json
+timestamp=2026-11-30T17:57:30.307Z level=INFO run=aff3bced message=loading path=/home/hatch/.config/opencode/opencode.jsonc
+timestamp=2026-11-30T17:57:30.314Z level=INFO run=aff3bced message=loading path=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj/opencode.json
+timestamp=2026-11-30T17:57:30.333Z level=INFO run=aff3bced message=loading path=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj/.opencode/opencode.json
+timestamp=2026-11-30T17:57:30.333Z level=INFO run=aff3bced message=loading path=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj/.opencode/opencode.jsonc
+timestamp=2026-11-30T17:57:30.612Z level=INFO run=aff3bced message="all LSPs are disabled"
+timestamp=2026-11-30T17:57:30.613Z level=INFO run=aff3bced message="all formatters are disabled"
+timestamp=2026-11-30T17:57:30.613Z level=INFO run=aff3bced message=init
+timestamp=2026-11-30T17:57:30.903Z level=INFO run=aff3bced message=created id=ses_dd2652d68ffeMXOf0eKKDKTJhn slug=crisp-otter version=1.19.6 projectID=5b3e8e4a4c626394ee1930d32058cc456199e5e8 directory=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj path=evidence/adapters/opencode-cwd-probe/proj workspaceID=undefined parentID=undefined title="New session - 2026-11-30T17:57:30.903Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1796061450903 time.updated=1796061450903
+timestamp=2026-11-30T17:57:30.949Z level=INFO run=aff3bced message="event connected"
+timestamp=2026-11-30T17:57:31.181Z level=INFO run=aff3bced message=loop session.id=ses_dd2652d68ffeMXOf0eKKDKTJhn step=0
+timestamp=2026-11-30T17:57:32.307Z level=INFO run=aff3bced message=stream providerID=opencode modelID=hy4-flash-free session.id=ses_dd2652d68ffeMXOf0eKKDKTJhn small=true agent=title mode=primary
+timestamp=2026-11-30T17:57:32.317Z level=INFO run=aff3bced message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=hy4-flash-free
+timestamp=2026-11-30T17:57:32.674Z level=INFO run=aff3bced message=tracking hash=cc1e3225f42fbe3bedd954f48db03dd4792b0fcc cwd=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj git=/home/hatch/.local/share/opencode/snapshot/5b3e8e4a4c626394ee1930d32058cc456199e5e8/66d3fda4ca89fce948ff35b8a8329f2e501d2deb
+timestamp=2026-11-30T17:57:32.685Z level=INFO run=aff3bced message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-11-30T17:57:32.708Z level=INFO run=aff3bced message=init count=1
+timestamp=2026-11-30T17:57:32.939Z level=INFO run=aff3bced message="watcher backend" directory=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj platform=linux backend=inotify
+timestamp=2026-11-30T17:57:32.950Z level=INFO run=aff3bced message="project copy refresh started" projectID=5b3e8e4a4c626394ee1930d32058cc456199e5e8
+timestamp=2026-11-30T17:57:34.180Z level=INFO run=aff3bced message="project copy refresh done" projectID=5b3e8e4a4c626394ee1930d32058cc456199e5e8 updated="[\"/home/hatch/workspace/projects/P035-runscope-t014\"]" removed=[]
+timestamp=2026-11-30T17:57:34.214Z level=INFO run=aff3bced message="booting location services" directory=/home/hatch/workspace/projects/P035-runscope/evidence/adapters/opencode-cwd-probe/proj workspaceID=undefined
+timestamp=2026-11-30T17:57:34.220Z level=INFO run=aff3bced message=process session.id=ses_dd2652d68ffeMXOf0eKKDKTJhn messageID=msg_22d9ad801001q5iTWICZ6ucmFL
+timestamp=2026-11-30T17:57:34.222Z level=INFO run=aff3bced message=stream providerID=opencode modelID=hy4-flash-free session.id=ses_dd2652d68ffeMXOf0eKKDKTJhn small=false agent=build mode=primary
+timestamp=2026-11-30T17:57:34.225Z level=INFO run=aff3bced message="llm runtime selected" llm.runtime=ai-sdk llm.provider=opencode llm.model=hy4-flash-free
+timestamp=2026-11-30T17:57:38.231Z level=ERROR run=aff3bced message="stream error" providerID=opencode modelID=hy4-flash-free session.id=ses_dd2652d68ffeMXOf0eKKDKTJhn small=false agent=build mode=primary error.error="AI_APICallError: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+timestamp=2026-11-30T17:57:44.523Z level=ERROR run=aff3bced message="stream error" providerID=opencode modelID=hy4-flash-free session.id=ses_dd2652d68ffeMXOf0eKKDKTJhn small=true agent=title mode=primary error.error="AI_RetryError: Failed after 3 attempts. Last error: Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"
+timestamp=2026-11-30T17:58:31.310Z level=INFO run=aff3bced message=cleanup prune=7.days
